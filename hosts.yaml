@@ -1,0 +1,4 @@
+r1:
+  hostname: 192.168.8.25
+  groups:
+    - cisco_ios
