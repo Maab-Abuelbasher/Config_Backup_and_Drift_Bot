@@ -1,4 +1,13 @@
-r1:
+SW:
   hostname: 192.168.8.25
   groups:
     - cisco_ios
+
+FGT:
+  hostname: 192.168.8.100
+  groups: [fortinet]
+
+LB:
+  hostname: 192.168.8.80
+  groups: [f5]
+  platform: f5_linux

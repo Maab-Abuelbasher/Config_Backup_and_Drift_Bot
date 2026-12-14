@@ -1,4 +1,21 @@
 cisco_ios:
   platform: cisco_ios   
   data:
-    command: show running-config
+    show_cmd: show running-config
+
+fortinet:
+  platform: fortinet
+  data:
+    show_cmd: show full-configuration
+
+f5:
+  platform: f5_linux
+  connection_options:
+    netmiko:
+      extras:
+        conn_timeout: 30
+        banner_timeout: 30
+        auth_timeout: 30
+  data:
+    show_cmd: cat /config/bigip.conf
+    expect: 'config #\s*$'

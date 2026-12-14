@@ -1,4 +1,5 @@
 .venv/
 configs/
 .env
+nornir.log
 __pycache__/
