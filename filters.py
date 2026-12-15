@@ -13,6 +13,10 @@ DROP = {
     "fortinet": [
         re.compile(r"^#conf_file_ver="),
     ],
+
+    "f5_linux": [
+        re.compile(r"^\[root@"),
+    ],
 }
 
 SUB = {
