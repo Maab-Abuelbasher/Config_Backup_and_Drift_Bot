@@ -37,7 +37,7 @@ cd config-drift-bot
 python3 -m venv .venv
 source .venv/bin/activate
 pip install nornir nornir-netmiko python-dotenv requests
-git clone git@github.com:<you>/<backup-repo>.git configs
+git clone git@github.com:Maab-Abuelbasher/Config_Backup_and_Drift_Bot.git
 ```
 
 `configs/` and `.env` are in `.gitignore`.
