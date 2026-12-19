@@ -1,14 +1,17 @@
+# Track changes to the configs repo and commit them with appropriate messages.
+
 import subprocess
 from pathlib import Path
 
-
 REPO = "configs"
 
+# run git commands in the configs repo
 def git(*args):
     r = subprocess.run(["git", *args], cwd=REPO,
                        capture_output=True, text=True, check=True)
     return r.stdout
 
+# Get the list of changed files in the configs repo. 
 def changed_files():
     out = git("status", "--porcelain")
     files = []
@@ -19,7 +22,8 @@ def changed_files():
         files.append((status, filename,host))
     return files
 
-def commit_changes():
+# Commit the changes to the configs repo with appropriate messages. If push is True, push the changes to the remote repo. Return a list of (host, diff) tuples for changed files.
+def commit_changes(push=True):
     alerts = []
     committed = False
     for status, filename, host in changed_files():
@@ -33,7 +37,7 @@ def commit_changes():
             git("commit", "-m", f"config change: {host}")
             alerts.append((host, diff))
             committed = True
-    if committed:
+    if committed and push:
         git("push")
     return alerts
 

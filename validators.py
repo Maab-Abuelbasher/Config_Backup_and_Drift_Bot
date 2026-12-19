@@ -1,3 +1,5 @@
+# Check if the configuration pulled from the device is valid. If not, raise ValueError.
+
 ERROR_MARKERS = [
     "% Invalid input",
     "% Ambiguous command",

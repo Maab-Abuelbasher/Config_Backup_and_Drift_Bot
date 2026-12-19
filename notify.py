@@ -1,3 +1,5 @@
+# Send notication in case of config drift or errors via Telegram bot.
+
 import re
 import html
 import os
@@ -5,7 +7,12 @@ import requests
 from dotenv import load_dotenv
 
 load_dotenv()
+TOKEN = os.environ["TELEGRAM_TOKEN"]
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+API = f"https://api.telegram.org/bot{TOKEN}"
+LIMIT = 3000
 
+# Hide the secrets in the config diff before sending it to Telegram.
 
 MASKS = [
     # Cisco
@@ -24,10 +31,7 @@ def mask(text):
         text = re.sub(pat, rep, text)
     return text
 
-TOKEN = os.environ["TELEGRAM_TOKEN"]
-CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
-API = f"https://api.telegram.org/bot{TOKEN}"
-LIMIT = 3000
+# Send the config diff to Telegram. If it's too long, send it as a file.
 
 def send_diff(host, diff):
     masked = mask(diff)
@@ -49,6 +53,7 @@ def send_diff(host, diff):
             )
         r.raise_for_status()
 
+# Send an alert to Telegram in case of unreachable devices.
         
 def send_alert(text):
     r = requests.post(

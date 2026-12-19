@@ -1,4 +1,8 @@
+# This is filters to remove noice from the configuration and to redact sensitive information.
+
 import re
+
+# Drop delete line that match the regex pattern from the configuration.
 
 DROP = {
 
@@ -19,6 +23,8 @@ DROP = {
     ],
 }
 
+# Replace sensitive information with <redacted> in the configuration.
+
 SUB = {
     "fortinet": [
         (re.compile(r"^(\s*set \S+ ENC ).*$"), r"\1<redacted>"),
@@ -31,6 +37,8 @@ TEXT_SUB = {
         (re.compile(r'(set certificate ")[^"]*(")'), r'\1<redacted>\2'),
     ],
 }
+
+# Go through the configuration line by line and apply the DROP and SUB regex patterns to clean up the configuration and redact sensitive information.
 
 def clean(platform, text):
     for pattern, repl in TEXT_SUB.get(platform, []):
